@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Economics of Reselling</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0c'/><text x='16' y='23' text-anchor='middle' font-size='20'>$</text></svg>">
+<link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0c'/><text x='16' y='23' text-anchor='middle' font-size='20'>$</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --bg-elevated: #141418;
+    --bg-card: #1a1a20;
+    --text: #e8e6e1;
+    --text-dim: #8a8880;
+    --accent: #d4a843;
+    --accent-bright: #f0c95c;
+    --accent-dim: #8a7030;
+    --red: #c44040;
+    --green: #4a9a5a;
+    --border: #2a2a30;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: transform 0.3s;
+  }
+  nav .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  nav .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav .nav-links a:hover { color: var(--accent); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(212,168,67,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(212,168,67,0.04) 0%, transparent 50%);
+    animation: heroPulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes heroPulse {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-2%, 1%) scale(1.05); }
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-top: 32px;
+    max-width: 500px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-meta .meta-item {
+    text-align: center;
+  }
+  .hero-meta .meta-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-meta .meta-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 100px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent-dim);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    margin-top: 48px;
+  }
+
+  p {
+    color: var(--text-dim);
+    max-width: 680px;
+    margin-bottom: 20px;
+  }
+
+  p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .highlight {
+    color: var(--accent-bright);
+    font-weight: 500;
+  }
+
+  /* ---- DIVIDERS ---- */
+  .divider {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+
+  /* ---- INTRO SECTION ---- */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .intro-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .intro-card:hover {
+    border-color: var(--accent-dim);
+    transform: translateY(-2px);
+  }
+  .intro-card .card-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  .intro-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .intro-card p {
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+
+  /* ---- DATA TABLES ---- */
+  .data-table-wrap {
+    margin: 32px 0;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead th {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--accent-dim);
+  }
+  tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  tbody tr:hover td {
+    color: var(--text);
+    background: rgba(212,168,67,0.03);
+  }
+  .td-accent { color: var(--accent-bright) !important; font-weight: 500; }
+  .td-green { color: var(--green) !important; font-weight: 500; }
+  .td-red { color: var(--red) !important; font-weight: 500; }
+
+  /* ---- STAT CALLOUTS ---- */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+  }
+  .stat-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  .stat-box:hover { border-color: var(--accent-dim); }
+  .stat-box .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-box .stat-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  /* ---- SUPPLY/DEMAND CHART ---- */
+  .chart-container {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px;
+    margin: 40px 0;
+    position: relative;
+  }
+  .chart-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+  .sd-chart {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .sd-chart svg {
+    width: 100%;
+    height: auto;
+  }
+  .chart-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    fill: var(--text-dim);
+  }
+  .chart-label-accent {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    fill: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ---- FLOW DIAGRAM ---- */
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 40px 0;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    text-align: center;
+    min-width: 140px;
+  }
+  .flow-step .flow-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .flow-step .flow-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+  .flow-arrow {
+    font-size: 20px;
+    color: var(--accent-dim);
+    padding: 0 12px;
+  }
+  .flow-result {
+    background: rgba(212,168,67,0.1);
+    border: 1px solid var(--accent-dim);
+    border-radius: 8px;
+    padding: 20px 24px;
+    text-align: center;
+    min-width: 140px;
+  }
+  .flow-result .flow-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .flow-result .flow-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+
+  /* ---- QUOTE BLOCK ---- */
+  .quote-block {
+    border-left: 3px solid var(--accent);
+    padding: 24px 32px;
+    margin: 40px 0;
+    background: rgba(212,168,67,0.03);
+    border-radius: 0 8px 8px 0;
+  }
+  .quote-block p {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .quote-block .quote-src {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ---- COST BREAKDOWN ---- */
+  .cost-stack {
+    margin: 32px 0;
+  }
+  .cost-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cost-item:last-child {
+    border-bottom: 2px solid var(--accent-dim);
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+  }
+  .cost-item .cost-name {
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  .cost-item .cost-val {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .cost-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+  }
+  .cost-total .cost-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cost-total .cost-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--accent);
+  }
+
+  /* ---- BAR CHART ---- */
+  .bar-chart {
+    margin: 32px 0;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+  .bar-label {
+    width: 120px;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: var(--bg-elevated);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 0;
+  }
+  .bar-fill.animated { width: var(--w); }
+  .bar-fill.gold { background: linear-gradient(90deg, var(--accent-dim), var(--accent)); }
+  .bar-fill.red { background: linear-gradient(90deg, #8a3030, var(--red)); }
+  .bar-fill.green { background: linear-gradient(90deg, #2a6a3a, var(--green)); }
+  .bar-value {
+    font-size: 12px;
+    color: var(--text-dim);
+    width: 50px;
+    flex-shrink: 0;
+  }
+
+  /* ---- SURPLUS DIAGRAM ---- */
+  .surplus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin: 32px 0;
+  }
+  .surplus-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .surplus-card .surplus-who {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .surplus-card .surplus-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .surplus-card .surplus-detail {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 0;
+  }
+
+  /* ---- CONCLUSION ---- */
+  .conclusion {
+    text-align: center;
+    padding: 120px 40px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .conclusion h2 {
+    margin-bottom: 24px;
+  }
+  .conclusion p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ---- SCROLL ANIMATIONS ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    nav .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .intro-grid { grid-template-columns: 1fr; }
+    .surplus-grid { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); padding: 8px 0; }
+    .hero-meta { flex-direction: column; gap: 20px; }
+    .bar-label { width: 80px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Econ Live 2026</div>
+  <ul class="nav-links">
+    <li><a href="#supply-demand">Supply & Demand</a></li>
+    <li><a href="#arbitrage">Arbitrage</a></li>
+    <li><a href="#opportunity-cost">Opportunity Cost</a></li>
+    <li><a href="#surplus">Surplus</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Econ 23 - Winter 2026</div>
+  <h1>The Economics<br>of <em>Reselling</em></h1>
+  <p class="hero-sub">I use bots to buy limited sneakers and Labubu collectibles at retail, then resell them. Here are the economic concepts behind every flip.</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-value">47%</div>
+      <div class="meta-label">Releases profitable</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-value">$6B</div>
+      <div class="meta-label">US resale market</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SUPPLY & DEMAND -->
+<section id="supply-demand">
+  <div class="reveal">
+    <div class="section-number">01 - Supply & Demand</div>
+    <h2>Brands control <em>scarcity</em></h2>
+    <p>Reselling exists because brands restrict supply below demand. Nike uses raffles, Supreme drops in tiny quantities, and Pop Mart uses blind boxes so you can't even choose which figure you get. The gap between retail and market price is where resellers operate.</p>
+  </div>
+
+  <div class="chart-container reveal">
+    <div class="chart-title">Supply & Demand on a Limited Drop</div>
+    <div class="sd-chart">
+      <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="280" x2="460" y2="280" stroke="#2a2a30" stroke-width="1.5"/>
+        <line x1="60" y1="280" x2="60" y2="40" stroke="#2a2a30" stroke-width="1.5"/>
+        <text x="250" y="320" text-anchor="middle" class="chart-label">Quantity</text>
+        <text x="20" y="160" text-anchor="middle" class="chart-label" transform="rotate(-90 20 160)">Price</text>
+        <path d="M 80 60 Q 200 120 420 260" fill="none" stroke="#d4a843" stroke-width="2.5"/>
+        <text x="425" y="255" class="chart-label-accent">D</text>
+        <line x1="220" y1="60" x2="220" y2="280" stroke="#4a9a5a" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="230" y="55" class="chart-label" style="fill: #4a9a5a">S (fixed)</text>
+        <circle cx="220" cy="152" r="5" fill="#d4a843"/>
+        <line x1="60" y1="152" x2="220" y2="152" stroke="#d4a843" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="50" y="148" text-anchor="end" class="chart-label-accent" style="font-size:10px">Market</text>
+        <text x="50" y="160" text-anchor="end" class="chart-label-accent" style="font-size:10px">$220</text>
+        <line x1="60" y1="210" x2="380" y2="210" stroke="#c44040" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="50" y="206" text-anchor="end" class="chart-label" style="fill:#c44040;font-size:10px">Retail</text>
+        <text x="50" y="218" text-anchor="end" class="chart-label" style="fill:#c44040;font-size:10px">$170</text>
+        <line x1="220" y1="225" x2="220" y2="235" stroke="#c44040" stroke-width="1.5"/>
+        <line x1="380" y1="225" x2="380" y2="235" stroke="#c44040" stroke-width="1.5"/>
+        <line x1="220" y1="230" x2="380" y2="230" stroke="#c44040" stroke-width="1.5"/>
+        <text x="300" y="250" text-anchor="middle" class="chart-label" style="fill:#c44040;font-size:10px">Shortage</text>
+        <line x1="72" y1="152" x2="72" y2="210" stroke="var(--accent)" stroke-width="1"/>
+        <polygon points="68,156 76,156 72,148" fill="var(--accent)"/>
+        <polygon points="68,206 76,206 72,214" fill="var(--accent)"/>
+        <text x="85" y="184" class="chart-label-accent" style="font-size:10px">Reseller</text>
+        <text x="85" y="196" class="chart-label-accent" style="font-size:10px">margin</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <p>In early 2025, Labubu blind boxes resold at <strong>3-5x retail</strong>. Pop Mart responded by scaling to 30 million units/month. Prices crashed. This is supply and demand in action: <strong>more supply, same demand, lower price.</strong></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ARBITRAGE -->
+<section id="arbitrage">
+  <div class="reveal">
+    <div class="section-number">02 - Arbitrage</div>
+    <h2>Buy low, sell high - <em>minus fees</em></h2>
+    <p>Arbitrage means profiting from a price difference between two markets. I buy at retail and sell on StockX or locally. The profit is the spread - but platform fees eat into every dollar.</p>
+  </div>
+
+  <div class="reveal">
+    <h3>My Labubu Flip</h3>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-price">&#3647;2,190</div>
+        <div class="flow-label">Buy Price (THB)</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step">
+        <div class="flow-price">&#3647;2,500</div>
+        <div class="flow-label">Sell Price (THB)</div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-result">
+        <div class="flow-price">&#3647;310</div>
+        <div class="flow-label">Profit (~$8.60 USD)</div>
+      </div>
+    </div>
+    <p>A 14% margin on a Labubu "Big Into Energy" flip. This is what typical reselling looks like - small margins, repeated across volume.</p>
+  </div>
+
+  <div class="reveal">
+    <div class="data-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Retail</th>
+            <th>Resale</th>
+            <th>Fees</th>
+            <th>Profit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jordan 1 (GR)</td>
+            <td>$170</td>
+            <td>$220</td>
+            <td class="td-red">-$28.60</td>
+            <td class="td-green">$21.40</td>
+          </tr>
+          <tr>
+            <td>Nike Dunk (GR)</td>
+            <td>$115</td>
+            <td>$140</td>
+            <td class="td-red">-$18.20</td>
+            <td class="td-green">$6.80</td>
+          </tr>
+          <tr>
+            <td>Labubu blind box</td>
+            <td>$28</td>
+            <td>$45</td>
+            <td class="td-red">-$5.85</td>
+            <td class="td-green">$11.15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OPPORTUNITY COST -->
+<section id="opportunity-cost">
+  <div class="reveal">
+    <div class="section-number">03 - Opportunity Cost</div>
+    <h2>Every hour has an <em>alternative</em></h2>
+    <p>Opportunity cost is what you give up by choosing one option over another. Reselling costs more than just money - it takes time monitoring drops, configuring bots, shipping, and managing inventory.</p>
+  </div>
+
+  <div class="reveal">
+    <div class="cost-stack">
+      <div class="cost-item">
+        <span class="cost-name">Bot software</span>
+        <span class="cost-val">$40 - $50/mo</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Proxies</span>
+        <span class="cost-val">$30 - $250/mo</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Cook group</span>
+        <span class="cost-val">$30 - $60/mo</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Server hosting</span>
+        <span class="cost-val">$20 - $50/mo</span>
+      </div>
+      <div class="cost-total">
+        <span class="cost-name">Monthly Overhead</span>
+        <span class="cost-val">$120 - $410</span>
+      </div>
+    </div>
+    <p>That overhead comes before any profit. Meanwhile, 10-15 hours/week at a $20/hr campus job would guarantee $200-300/week. Every hour spent on bot tasks is an hour not spent studying or earning guaranteed income.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONSUMER/PRODUCER SURPLUS -->
+<section id="surplus">
+  <div class="reveal">
+    <div class="section-number">04 - Consumer & Producer Surplus</div>
+    <h2>Who captures <em>the gap?</em></h2>
+    <p>When a reseller enters the market, surplus that would go to the brand or the buyer gets redistributed to a middleman.</p>
+  </div>
+
+  <div class="surplus-grid reveal">
+    <div class="surplus-card">
+      <div class="surplus-who">Nike (Producer)</div>
+      <div class="surplus-amount" style="color: var(--green)">~$130</div>
+      <p class="surplus-detail">Sells at $170, costs ~$35 to make. Same margin regardless of resale.</p>
+    </div>
+    <div class="surplus-card">
+      <div class="surplus-who">Reseller</div>
+      <div class="surplus-amount" style="color: var(--accent)">~$21</div>
+      <p class="surplus-detail">Buys at $170, sells at $220. After 13% fees: $21.40 actual profit.</p>
+    </div>
+    <div class="surplus-card">
+      <div class="surplus-who">Buyer</div>
+      <div class="surplus-amount" style="color: var(--red)">$0</div>
+      <p class="surplus-detail">Pays $220, values it at $220. Zero consumer surplus - lost to the reseller.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONCLUSION -->
+<div class="conclusion reveal">
+  <div class="section-number">Conclusion</div>
+  <h2>Reselling is an <em>economics class</em></h2>
+  <p>Every drop is supply and demand. Every flip is arbitrage. Every hour monitoring releases is an opportunity cost. The resale market is a real-world demonstration of how markets work - and with only 47% of releases trading above retail, how they correct themselves.</p>
+  <p style="margin-top: 40px; color: var(--accent); font-size: 13px;">Marcus Hooshmand - Econ 23 - Winter 2026</p>
+</div>
+
+<footer>
+  <p>Built for Econ Live - Winter 2026 - UC Irvine</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Trigger bar chart animations
+        entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.classList.add('animated');
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Staggered reveal for grids
+  document.querySelectorAll('.intro-grid, .surplus-grid, .stat-row').forEach(grid => {
+    const children = grid.children;
+    Array.from(children).forEach((child, i) => {
+      child.style.opacity = '0';
+      child.style.transform = 'translateY(20px)';
+      child.style.transition = `opacity 0.5s ${i * 0.1}s, transform 0.5s ${i * 0.1}s`;
+    });
+    const gridObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          Array.from(entry.target.children).forEach(child => {
+            child.style.opacity = '1';
+            child.style.transform = 'translateY(0)';
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    gridObs.observe(grid);
+  });
+</script>
+
+</body>
+</html>

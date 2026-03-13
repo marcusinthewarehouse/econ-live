@@ -684,6 +684,26 @@
     position: relative;
     overflow: hidden;
   }
+  .compare-card .compare-screenshots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .compare-card .compare-screenshots img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .compare-card .compare-screenshots .img-label {
+    font-size: 10px;
+    text-align: center;
+    color: var(--text-dim);
+    margin-top: 4px;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
   .compare-card .compare-item-name {
     font-family: 'Syne', sans-serif;
     font-size: 12px;
@@ -888,6 +908,16 @@
     <div class="compare-card loss">
       <span class="compare-badge loss-badge">Loss</span>
       <div class="compare-item-name">Supreme Spider-Man Tee</div>
+      <div class="compare-screenshots">
+        <div>
+          <img src="screenshots/supreme-spiderman-retail.png" alt="Supreme Spider-Man Tee retail $48" loading="lazy">
+          <div class="img-label">Retail - $48</div>
+        </div>
+        <div>
+          <img src="screenshots/stockx-spiderman-resale.png" alt="StockX Spider-Man Tee sell now $35" loading="lazy">
+          <div class="img-label">StockX - $35</div>
+        </div>
+      </div>
       <div class="compare-row">
         <span class="compare-label">Retail price</span>
         <span class="compare-val">$48.00</span>
@@ -908,6 +938,16 @@
     <div class="compare-card win">
       <span class="compare-badge win-badge">Break even</span>
       <div class="compare-item-name">Supreme Arabic Box Logo Tee</div>
+      <div class="compare-screenshots">
+        <div>
+          <img src="screenshots/supreme-arabic-retail.png" alt="Supreme Arabic Box Logo Tee retail $44" loading="lazy">
+          <div class="img-label">Retail - $44</div>
+        </div>
+        <div>
+          <img src="screenshots/stockx-arabic-resale.png" alt="StockX Arabic Box Logo sell now $55" loading="lazy">
+          <div class="img-label">StockX - $55</div>
+        </div>
+      </div>
       <div class="compare-row">
         <span class="compare-label">Retail price</span>
         <span class="compare-val">$44.00</span>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Economics of Reselling</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0c'/><text x='16' y='23' text-anchor='middle' font-size='20'>$</text></svg>">
-<link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0c'/><text x='16' y='23' text-anchor='middle' font-size='20'>$</text></svg>">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0c'/><text x='16' y='23' text-anchor='middle' font-size='20' fill='%23d4a843'>$</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -644,6 +646,101 @@
     transform: translateY(0);
   }
 
+  /* ---- PHOTO EVIDENCE ---- */
+  .evidence-photo {
+    margin: 32px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .evidence-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .evidence-photo .photo-caption {
+    padding: 12px 16px;
+    background: var(--bg-elevated);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+  }
+
+  /* ---- COMPARISON CARDS ---- */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 32px 0;
+  }
+  .compare-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .compare-card .compare-item-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .compare-card .compare-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+  .compare-card .compare-label {
+    color: var(--text-dim);
+  }
+  .compare-card .compare-val {
+    font-weight: 500;
+  }
+  .compare-card .compare-result {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .compare-card.loss {
+    border-color: rgba(196, 64, 64, 0.3);
+  }
+  .compare-card.win {
+    border-color: rgba(74, 154, 90, 0.3);
+  }
+  .compare-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .compare-badge.loss-badge {
+    background: rgba(196, 64, 64, 0.15);
+    color: var(--red);
+  }
+  .compare-badge.win-badge {
+    background: rgba(74, 154, 90, 0.15);
+    color: var(--green);
+  }
+
   /* ---- RESPONSIVE ---- */
   @media (max-width: 768px) {
     nav { padding: 12px 20px; }
@@ -652,6 +749,7 @@
     .hero { padding: 100px 20px 60px; }
     .intro-grid { grid-template-columns: 1fr; }
     .surplus-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
     .flow { flex-direction: column; }
     .flow-arrow { transform: rotate(90deg); padding: 8px 0; }
     .hero-meta { flex-direction: column; gap: 20px; }
@@ -754,60 +852,83 @@
     <h3>My Labubu Flip</h3>
     <div class="flow">
       <div class="flow-step">
-        <div class="flow-price">$2,190</div>
+        <div class="flow-price">$190</div>
         <div class="flow-label">Buy Price</div>
       </div>
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-step">
-        <div class="flow-price">$2,500</div>
+        <div class="flow-price">$250</div>
         <div class="flow-label">Sell Price</div>
       </div>
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-result">
-        <div class="flow-price">$310</div>
-        <div class="flow-label">Profit (14% margin)</div>
+        <div class="flow-price">$60</div>
+        <div class="flow-label">Profit (31% margin)</div>
       </div>
     </div>
-    <p>A 14% margin on a Labubu "Big Into Energy" flip. This is what typical reselling looks like - small margins repeated across volume.</p>
+    <p>A $60 profit on a Labubu "Big Into Energy" flip. Small margins repeated across volume is how reselling actually works.</p>
+  </div>
+
+  <div class="evidence-photo reveal">
+    <img src="screenshots/labubu-shipment.jpg" alt="Stack of Pop Mart Labubu boxes delivered to my door" loading="lazy">
+    <div class="photo-caption">My Labubu shipment - volume is where the profit adds up</div>
   </div>
 
   <div class="reveal">
-    <div class="data-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Retail</th>
-            <th>Resale</th>
-            <th>Fees</th>
-            <th>Profit</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Jordan 1 (GR)</td>
-            <td>$170</td>
-            <td>$220</td>
-            <td class="td-red">-$28.60</td>
-            <td class="td-green">$21.40</td>
-          </tr>
-          <tr>
-            <td>Nike Dunk (GR)</td>
-            <td>$115</td>
-            <td>$140</td>
-            <td class="td-red">-$18.20</td>
-            <td class="td-green">$6.80</td>
-          </tr>
-          <tr>
-            <td>Labubu blind box</td>
-            <td>$28</td>
-            <td>$45</td>
-            <td class="td-red">-$5.85</td>
-            <td class="td-green">$11.15</td>
-          </tr>
-        </tbody>
-      </table>
+    <h3>When It Doesn't Work</h3>
+    <p>Not every flip is profitable. I bought these Supreme tees last week expecting resale demand - but the market didn't agree.</p>
+  </div>
+
+  <div class="evidence-photo reveal">
+    <img src="screenshots/supreme-shirts.jpg" alt="Supreme Spider-Man and Arabic Box Logo tees" loading="lazy">
+    <div class="photo-caption">My Supreme pickup - Spider-Man Tee ($48 retail) & Arabic Box Logo Tee ($44 retail)</div>
+  </div>
+
+  <div class="compare-grid reveal">
+    <div class="compare-card loss">
+      <span class="compare-badge loss-badge">Loss</span>
+      <div class="compare-item-name">Supreme Spider-Man Tee</div>
+      <div class="compare-row">
+        <span class="compare-label">Retail price</span>
+        <span class="compare-val">$48.00</span>
+      </div>
+      <div class="compare-row">
+        <span class="compare-label">StockX sell now</span>
+        <span class="compare-val">$35.00</span>
+      </div>
+      <div class="compare-row">
+        <span class="compare-label">StockX fees (13%)</span>
+        <span class="compare-val" style="color: var(--red)">-$4.55</span>
+      </div>
+      <div class="compare-result">
+        <span>Net to me</span>
+        <span style="color: var(--red)">-$17.55</span>
+      </div>
     </div>
+    <div class="compare-card win">
+      <span class="compare-badge win-badge">Break even</span>
+      <div class="compare-item-name">Supreme Arabic Box Logo Tee</div>
+      <div class="compare-row">
+        <span class="compare-label">Retail price</span>
+        <span class="compare-val">$44.00</span>
+      </div>
+      <div class="compare-row">
+        <span class="compare-label">StockX sell now</span>
+        <span class="compare-val">$55.00</span>
+      </div>
+      <div class="compare-row">
+        <span class="compare-label">StockX fees (13%)</span>
+        <span class="compare-val" style="color: var(--red)">-$7.15</span>
+      </div>
+      <div class="compare-result">
+        <span>Net to me</span>
+        <span style="color: var(--green)">+$3.85</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <p>This is the reality behind the 47% stat. More than half of all releases don't make money - and fees turn thin margins into actual losses.</p>
   </div>
 </section>
 
